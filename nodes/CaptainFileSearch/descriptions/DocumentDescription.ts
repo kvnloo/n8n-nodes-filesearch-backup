@@ -72,13 +72,6 @@ export const documentFields: INodeProperties[] = [
 		'e.g. 77e0bc19f37e92f16cd12f16c9510e6d',
 	),
 	{
-		displayName: 'This deletes every document in the collection. It cannot be undone.',
-		name: 'deleteAllNotice',
-		type: 'notice',
-		default: '',
-		displayOptions: { show: { ...show, operation: ['deleteAll'] } },
-	},
-	{
 		displayName: 'Page Number',
 		name: 'pageNumber',
 		type: 'number',

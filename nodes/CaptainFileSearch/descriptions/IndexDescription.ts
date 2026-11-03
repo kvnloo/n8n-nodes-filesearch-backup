@@ -7,10 +7,10 @@ import {
 	maskPiiOptions,
 	parsingScriptOption,
 	pickerLocator,
-	processingTypeField,
+	processingTypeOption,
 	simplifyField,
 	transcriptionLanguageOption,
-	waitFields,
+	waitOptions,
 } from './shared';
 import { AWS_REGIONS, CAPTION_LANGUAGES } from '../storage/lists';
 
@@ -453,8 +453,6 @@ function sourceFields(source: SourceConfig): INodeProperties[] {
 		);
 	}
 
-	fields.push(processingTypeField(show));
-
 	const extra: INodeProperties[] = [];
 	if (source.value === 's3') {
 		extra.push({
@@ -512,6 +510,8 @@ function sourceFields(source: SourceConfig): INodeProperties[] {
 			customMetadataOption,
 			parsingScriptOption,
 			transcriptionLanguageOption,
+			processingTypeOption,
+			...waitOptions,
 			...maskPiiOptions,
 			...extra,
 		]),
@@ -589,7 +589,6 @@ const directFields: INodeProperties[] = [
 		default: 'transcript',
 		displayOptions: { show: { resource: ['index'], operation: ['youtube'] } },
 	},
-	processingTypeField({ resource: ['index'], operation: ['file', 'url'] }),
 	{
 		displayName: 'Options',
 		name: 'options',
@@ -601,6 +600,8 @@ const directFields: INodeProperties[] = [
 			ifExistsOption,
 			customMetadataOption,
 			transcriptionLanguageOption,
+			processingTypeOption,
+			...waitOptions,
 			...maskPiiOptions,
 		]),
 	},
@@ -615,6 +616,8 @@ const directFields: INodeProperties[] = [
 			customMetadataOption,
 			parsingScriptOption,
 			transcriptionLanguageOption,
+			processingTypeOption,
+			...waitOptions,
 			...maskPiiOptions,
 		]),
 	},
@@ -635,6 +638,7 @@ const directFields: INodeProperties[] = [
 				description: 'Name for the document. Defaults to snippet-N.txt.',
 			},
 			customMetadataOption,
+			...waitOptions,
 			...maskPiiOptions,
 		]),
 	},
@@ -668,6 +672,7 @@ const directFields: INodeProperties[] = [
 				description: 'What to do when a video has no captions. Used only for Transcript.',
 			},
 			customMetadataOption,
+			...waitOptions,
 			...maskPiiOptions,
 		]),
 	},
@@ -677,6 +682,5 @@ export const indexFields: INodeProperties[] = [
 	collectionLocator({ resource: ['index'], operation: ALL_INDEX_OPS }),
 	...directFields,
 	...SOURCES.flatMap(sourceFields),
-	...waitFields({ resource: ['index'], operation: ALL_INDEX_OPS }),
 	simplifyField({ resource: ['index'], operation: ALL_INDEX_OPS }),
 ];

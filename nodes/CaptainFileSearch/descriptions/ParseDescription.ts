@@ -76,46 +76,6 @@ export const parseFields: INodeProperties[] = [
 		displayOptions: { show: { ...show, inputType: ['url'] } },
 	},
 	{
-		displayName: 'Processing',
-		name: 'processingType',
-		type: 'options',
-		options: processingTypeOptions,
-		default: 'basic',
-		displayOptions: { show: { ...show, parseType: ['documents'] } },
-	},
-	{
-		displayName: 'Wait for Result',
-		name: 'waitForCompletion',
-		type: 'boolean',
-		default: true,
-		description:
-			'Whether to wait for parsing to finish and return the chunks. Off returns the job ID right away.',
-		displayOptions: { show },
-	},
-	{
-		displayName: 'Timeout (Seconds)',
-		name: 'waitTimeout',
-		type: 'number',
-		typeOptions: { minValue: 10 },
-		default: 600,
-		displayOptions: { show: { ...show, waitForCompletion: [true] } },
-	},
-	{
-		displayName: 'Return Chunks As',
-		name: 'output',
-		type: 'options',
-		options: [
-			{ name: 'Single Item', value: 'single', description: 'The whole parse result as one item' },
-			{
-				name: 'One Item per Chunk',
-				value: 'split',
-				description: 'Each chunk becomes its own item',
-			},
-		],
-		default: 'single',
-		displayOptions: { show: { ...show, waitForCompletion: [true] } },
-	},
-	{
 		displayName: 'Options',
 		name: 'options',
 		type: 'collection',
@@ -143,6 +103,46 @@ export const parseFields: INodeProperties[] = [
 				type: 'boolean',
 				default: false,
 				description: 'Whether to return facts checked against the cell values. Spreadsheets only.',
+			},
+			{
+				displayName: 'Processing',
+				name: 'processingType',
+				type: 'options',
+				options: processingTypeOptions,
+				default: 'basic',
+				description: 'How deeply File Search reads the document. Documents only.',
+			},
+			{
+				displayName: 'Return Chunks As',
+				name: 'output',
+				type: 'options',
+				options: [
+					{ name: 'Single Item', value: 'single', description: 'The whole parse result as one item' },
+					{
+						name: 'One Item per Chunk',
+						value: 'split',
+						description: 'Each chunk becomes its own item',
+					},
+				],
+				default: 'single',
+				description: 'Used when Wait for Result is on',
+			},
+			{
+				displayName: 'Timeout (Seconds)',
+				name: 'waitTimeout',
+				type: 'number',
+				typeOptions: { minValue: 10 },
+				default: 600,
+				description:
+					'Used when Wait for Result is on. Stop waiting after this long and return the job as it is.',
+			},
+			{
+				displayName: 'Wait for Result',
+				name: 'waitForCompletion',
+				type: 'boolean',
+				default: true,
+				description:
+					'Whether to wait for parsing to finish and return the chunks. Off returns the job ID right away.',
 			},
 		],
 	},

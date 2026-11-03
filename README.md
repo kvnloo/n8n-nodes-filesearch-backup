@@ -48,7 +48,7 @@ Every action names what it works on, so the list reads as a set of tasks.
 - Index Files From Amazon S3, Google Cloud Storage, Azure Blob Storage, Cloudflare R2, Supabase Storage or Backblaze B2: a whole bucket, a folder, a single file, or the files listed in a manifest.
 - Index Files From Google Drive, SharePoint, OneDrive or Dropbox: everything, a folder, or a single file.
 
-The files are processed by File Search, not by n8n. The node starts the job and, with **Wait for Completion** on (the default), polls the job until it finishes and returns the result. Turn waiting off to get the job ID right away. For large jobs, use the trigger node to continue the workflow when the job is done.
+The files are processed by File Search, not by n8n. The node starts the job and polls it until it finishes, then returns the result. To get the job ID right away instead, add **Wait for Completion** under **Options** and turn it off. **Processing** and **Timeout (Seconds)** are under **Options** too. For large jobs, use the trigger node to continue the workflow when the job is done.
 
 **If Already Indexed** decides what happens to files already in the collection: skip them, replace changed ones, or index them again. It applies to uploaded files and storage sources. Index Text and Index File From URL always add a new document.
 

@@ -74,13 +74,6 @@ export class CaptainFileSearchTrigger implements INodeType {
 		],
 		properties: [
 			{
-				displayName:
-					'File Search sends events only to public HTTPS URLs, so this n8n instance must be reachable from the internet over HTTPS',
-				name: 'httpsNotice',
-				type: 'notice',
-				default: '',
-			},
-			{
 				displayName: 'Event Names or IDs',
 				name: 'events',
 				type: 'multiOptions',

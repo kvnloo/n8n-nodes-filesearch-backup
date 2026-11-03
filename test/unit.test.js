@@ -213,7 +213,15 @@ function fakeContext(params, handle) {
 			typeVersion: 1,
 			parameters: {},
 		}),
-		getNodeParameter: (name, _i, fallback) => (name in params ? params[name] : fallback),
+		// Dotted names read inside a collection ('options.output'), as n8n does.
+		getNodeParameter: (name, _i, fallback) => {
+			let v = params;
+			for (const k of name.split('.')) {
+				if (v === null || typeof v !== 'object' || !(k in v)) return fallback;
+				v = v[k];
+			}
+			return v;
+		},
 		getCredentials: async () => ({ apiKey: 'test', baseUrl: 'https://api.example.test' }),
 		continueOnFail: () => false,
 		helpers: {
@@ -236,11 +244,7 @@ test('parse results over 1 MB are fetched from result_url and split into chunks'
 			parseType: 'documents',
 			inputType: 'url',
 			fileUrl: 'https://example.com/big.pdf',
-			processingType: 'basic',
-			options: {},
-			waitForCompletion: true,
-			waitTimeout: 60,
-			output: 'split',
+			options: { processingType: 'basic', waitForCompletion: true, waitTimeout: 60, output: 'split' },
 		},
 		(options) => {
 			if (options.method === 'POST') return { job_id: 'prs_1', status: 'queued' };
@@ -274,11 +278,7 @@ test('parse results that fit inline are not downloaded again', async () => {
 			parseType: 'documents',
 			inputType: 'url',
 			fileUrl: 'https://example.com/s.pdf',
-			processingType: 'basic',
-			options: {},
-			waitForCompletion: true,
-			waitTimeout: 60,
-			output: 'split',
+			options: { processingType: 'basic', waitForCompletion: true, waitTimeout: 60, output: 'split' },
 		},
 		(options) => {
 			if (options.method === 'POST') return { job_id: 'prs_2', status: 'queued' };
@@ -605,4 +605,56 @@ test('Backblaze needs only a region and key; the endpoint follows the region', (
 	const names = new CaptainBackblazeB2Api().properties.map((p) => p.name);
 	assert.ok(!names.includes('endpointUrl'));
 	assert.ok(names.includes('region'));
+});
+
+test('optional settings sit in Options collections and the nodes have no notice banners', () => {
+	const { CaptainFileSearch } = require('../dist/nodes/CaptainFileSearch/CaptainFileSearch.node');
+	const { CaptainFileSearchTrigger } = require('../dist/nodes/CaptainFileSearchTrigger/CaptainFileSearchTrigger.node');
+	const props = new CaptainFileSearch().description.properties;
+	const trigger = new CaptainFileSearchTrigger().description.properties;
+	assert.deepEqual([...props, ...trigger].filter((p) => p.type === 'notice').map((p) => p.name), []);
+	const moved = ['includeGraph', 'waitTimeout', 'failOnError', 'processingType', 'waitForCompletion'];
+	assert.deepEqual(props.filter((p) => moved.includes(p.name)).map((p) => p.name), []);
+	const parseOutput = props.filter(
+		(p) => p.name === 'output' && p.displayOptions?.show?.resource?.includes('parse'),
+	);
+	assert.deepEqual(parseOutput, []);
+	// Every operation that used one of these settings still offers it, with the old default.
+	const ops = (resource) =>
+		props
+			.filter((p) => p.name === 'operation' && p.displayOptions?.show?.resource?.includes(resource))
+			.flatMap((p) => p.options.map((o) => o.value));
+	const optionsOf = (resource, operation, collection) =>
+		Object.fromEntries(
+			props
+				.filter(
+					(p) =>
+						p.type === 'collection' &&
+						p.name === collection &&
+						p.displayOptions?.show?.resource?.includes(resource) &&
+						(!p.displayOptions.show.operation || p.displayOptions.show.operation.includes(operation)),
+				)
+				.flatMap((p) => p.options.map((o) => [o.name, o.default])),
+		);
+	const expectIn = (resource, operation, collection, expected) => {
+		const got = optionsOf(resource, operation, collection);
+		for (const [name, def] of Object.entries(expected))
+			assert.deepEqual(got[name], def, `${resource}/${operation} ${collection}.${name}`);
+	};
+	const wait = { waitForCompletion: true, waitTimeout: 3600 };
+	for (const op of ops('index'))
+		expectIn('index', op, 'options',
+			['text', 'youtube'].includes(op) ? wait : { ...wait, processingType: 'auto' });
+	assert.equal(ops('index').length, 14);
+	const syncCreates = ops('sync').filter((op) => op.startsWith('sync_'));
+	assert.equal(syncCreates.length, 6);
+	for (const op of syncCreates) expectIn('sync', op, 'options', { processingType: 'auto' });
+	expectIn('parse', 'parse', 'options', {
+		processingType: 'basic',
+		waitForCompletion: true,
+		waitTimeout: 600,
+		output: 'single',
+	});
+	expectIn('collection', 'copy', 'copyOptions', { includeGraph: true });
+	expectIn('job', 'wait', 'waitOptions', { waitTimeout: 3600, failOnError: false });
 });

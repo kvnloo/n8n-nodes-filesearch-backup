@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3
+
+- Move optional settings with defaults into each operation's Options collection, as n8n's verification review requires: Processing, Wait for Completion and Timeout (Seconds) on Index and Parse, Return Chunks As and Wait for Result on Parse, Processing on Create Sync, Copy Graph and Chunk Metadata on Copy Collection, and Timeout (Seconds) and Fail on Job Error on Wait for Job to Finish. Defaults are unchanged.
+- Remove the notice banners from Delete Collection, Delete All Documents and the trigger. The operation descriptions and the README carry the same information.
+
 ## 0.1.2
 
 - Remove the `subcategories` field from both node codex files, as n8n's verification review requires.

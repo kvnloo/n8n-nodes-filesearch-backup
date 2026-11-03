@@ -5,7 +5,7 @@ import {
 	customMetadataOption,
 	idLocator,
 	pickerLocator,
-	processingTypeField,
+	processingTypeOption,
 	simplifyField,
 } from './shared';
 
@@ -200,7 +200,6 @@ export const syncFields: INodeProperties[] = [
 		typed: [{ name: 'path', displayName: 'By Path', placeholder: 'e.g. docs/2024/' }],
 		required: false,
 	}),
-	processingTypeField(createShow),
 	{
 		displayName: 'Options',
 		name: 'options',
@@ -208,7 +207,7 @@ export const syncFields: INodeProperties[] = [
 		placeholder: 'Add Option',
 		default: {},
 		displayOptions: { show: createShow },
-		options: [...patternsAndPolicy, customMetadataOption].sort((a, b) =>
+		options: [...patternsAndPolicy, customMetadataOption, processingTypeOption].sort((a, b) =>
 			a.displayName.localeCompare(b.displayName),
 		),
 	},

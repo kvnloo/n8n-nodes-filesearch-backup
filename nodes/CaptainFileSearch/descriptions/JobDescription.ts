@@ -51,21 +51,31 @@ export const jobFields: INodeProperties[] = [
 		'e.g. {{ $json.job_id }}',
 	),
 	{
-		displayName: 'Timeout (Seconds)',
-		name: 'waitTimeout',
-		type: 'number',
-		typeOptions: { minValue: 10 },
-		default: 3600,
-		description: 'Stop waiting after this long and return the job as it is. The job keeps running.',
+		displayName: 'Options',
+		name: 'waitOptions',
+		type: 'collection',
+		placeholder: 'Add Option',
+		default: {},
 		displayOptions: { show: { ...show, operation: ['wait'] } },
-	},
-	{
-		displayName: 'Fail on Job Error',
-		name: 'failOnError',
-		type: 'boolean',
-		default: false,
-		description: 'Whether to stop the workflow when the job ends as failed, cancelled or timed out',
-		displayOptions: { show: { ...show, operation: ['wait'] } },
+		options: [
+			{
+				displayName: 'Fail on Job Error',
+				name: 'failOnError',
+				type: 'boolean',
+				default: false,
+				description:
+					'Whether to stop the workflow when the job ends as failed, cancelled or timed out',
+			},
+			{
+				displayName: 'Timeout (Seconds)',
+				name: 'waitTimeout',
+				type: 'number',
+				typeOptions: { minValue: 10 },
+				default: 3600,
+				description:
+					'Stop waiting after this long and return the job as it is. The job keeps running.',
+			},
+		],
 	},
 	{
 		displayName: 'Return All',

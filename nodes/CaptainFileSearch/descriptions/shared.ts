@@ -157,17 +157,15 @@ export const processingTypeOptions: INodePropertyOptions[] = [
 	},
 ];
 
-export function processingTypeField(show: Show): INodeProperties {
-	return {
-		displayName: 'Processing',
-		name: 'processingType',
-		type: 'options',
-		options: processingTypeOptions,
-		default: 'auto',
-		description: 'How deeply File Search reads each document',
-		displayOptions: { show },
-	};
-}
+/** Processing depth, as an entry in an operation's Options collection. */
+export const processingTypeOption: INodeProperties = {
+	displayName: 'Processing',
+	name: 'processingType',
+	type: 'options',
+	options: processingTypeOptions,
+	default: 'auto',
+	description: 'How deeply File Search reads each document',
+};
 
 export const customMetadataOption: INodeProperties = {
 	displayName: 'Custom Metadata',
@@ -276,29 +274,26 @@ export const transcriptionLanguageOption: INodeProperties = {
 	description: 'Language spoken in audio and video files. Detect Automatically works per file.',
 };
 
-export function waitFields(show: Show): INodeProperties[] {
-	return [
-		{
-			displayName: 'Wait for Completion',
-			name: 'waitForCompletion',
-			type: 'boolean',
-			default: true,
-			description:
-				'Whether to poll the job until indexing finishes and return the finished job. The files are processed by File Search, not by n8n. Off returns the job ID right away.',
-			displayOptions: { show },
-		},
-		{
-			displayName: 'Timeout (Seconds)',
-			name: 'waitTimeout',
-			type: 'number',
-			typeOptions: { minValue: 10 },
-			default: 3600,
-			description:
-				'Stop polling after this long and return the job as it is. The job keeps running. For very large jobs, turn waiting off and use the Captain File Search Trigger instead.',
-			displayOptions: { show: { ...show, waitForCompletion: [true] } },
-		},
-	];
-}
+/** Waiting for an index job, as entries in the operation's Options collection. */
+export const waitOptions: INodeProperties[] = [
+	{
+		displayName: 'Wait for Completion',
+		name: 'waitForCompletion',
+		type: 'boolean',
+		default: true,
+		description:
+			'Whether to poll the job until indexing finishes and return the finished job. The files are processed by File Search, not by n8n. Off returns the job ID right away.',
+	},
+	{
+		displayName: 'Timeout (Seconds)',
+		name: 'waitTimeout',
+		type: 'number',
+		typeOptions: { minValue: 10 },
+		default: 3600,
+		description:
+			'Used when Wait for Completion is on. Stop polling after this long and return the job as it is. The job keeps running. For very large jobs, turn waiting off and use the Captain File Search Trigger instead.',
+	},
+];
 
 /** Metadata filter conditions with a Field dropdown loaded from the collection's own metadata. */
 export const metadataFilterOptions: INodeProperties[] = [

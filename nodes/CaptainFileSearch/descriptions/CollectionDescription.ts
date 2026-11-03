@@ -86,19 +86,21 @@ export const collectionFields: INodeProperties[] = [
 		displayOptions: { show: { ...show, operation: ['copy'] } },
 	},
 	{
-		displayName: 'Copy Graph and Chunk Metadata',
-		name: 'includeGraph',
-		type: 'boolean',
-		default: true,
-		description: 'Whether to copy chunk relations and chunk metadata too',
+		displayName: 'Options',
+		name: 'copyOptions',
+		type: 'collection',
+		placeholder: 'Add Option',
+		default: {},
 		displayOptions: { show: { ...show, operation: ['copy'] } },
-	},
-	{
-		displayName: 'This deletes the collection and every document in it. It cannot be undone.',
-		name: 'deleteNotice',
-		type: 'notice',
-		default: '',
-		displayOptions: { show: { ...show, operation: ['delete'] } },
+		options: [
+			{
+				displayName: 'Copy Graph and Chunk Metadata',
+				name: 'includeGraph',
+				type: 'boolean',
+				default: true,
+				description: 'Whether to copy chunk relations and chunk metadata too',
+			},
+		],
 	},
 	{
 		displayName: 'Return All',

@@ -198,7 +198,7 @@ async function indexFromSource(
 	const options = this.getNodeParameter('options', i, {}) as IDataObject;
 	const body: IDataObject = {
 		...(await storageAuth.call(this, source.credential, 'index')),
-		processing_type: this.getNodeParameter('processingType', i),
+		processing_type: options.processingType ?? 'auto',
 		...commonIndexBody(options, scope),
 	};
 	if (source.kind === 'bucket') {
@@ -273,7 +273,7 @@ async function indexUploadedFiles(this: IExecuteFunctions, i: number): Promise<I
 	const common = commonIndexBody(options);
 	const { body, contentType } = buildMultipart(
 		{
-			processing_type: this.getNodeParameter('processingType', i) as string,
+			processing_type: (options.processingType as string) ?? 'auto',
 			...common,
 			custom_metadata: common.custom_metadata ? JSON.stringify(common.custom_metadata) : undefined,
 		},
@@ -308,7 +308,7 @@ async function runIndex(
 			`/v2/collections/${collection()}/index/url`,
 			{
 				...(urls.length === 1 ? { url: urls[0] } : { urls }),
-				processing_type: this.getNodeParameter('processingType', i),
+				processing_type: options.processingType ?? 'auto',
 				...commonIndexBody(options),
 			},
 			{},
@@ -361,11 +361,11 @@ async function runIndex(
 		started = await indexFromSource.call(this, source, i);
 	}
 
-	if (!this.getNodeParameter('waitForCompletion', i, true) || !started.job_id) return started;
+	if (!this.getNodeParameter('options.waitForCompletion', i, true) || !started.job_id) return started;
 	return waitForJob.call(
 		this,
 		String(started.job_id),
-		this.getNodeParameter('waitTimeout', i, 3600) as number,
+		this.getNodeParameter('options.waitTimeout', i, 3600) as number,
 		i,
 	);
 }
@@ -903,7 +903,7 @@ async function runCollection(
 				`/v2/collections/${collectionName.call(this, i)}/copy`,
 				{
 					target_name: (this.getNodeParameter('targetName', i) as string).trim(),
-					include_graph: this.getNodeParameter('includeGraph', i),
+					include_graph: this.getNodeParameter('copyOptions.includeGraph', i, true),
 				},
 				{},
 				{},
@@ -952,11 +952,11 @@ async function runJob(this: IExecuteFunctions, operation: string, i: number): Pr
 			const job = await waitForJob.call(
 				this,
 				jobId(),
-				this.getNodeParameter('waitTimeout', i) as number,
+				this.getNodeParameter('waitOptions.waitTimeout', i, 3600) as number,
 				i,
 			);
 			const failed = ['failed', 'cancelled', 'timed_out'].includes(String(job.status));
-			if (failed && this.getNodeParameter('failOnError', i, false)) {
+			if (failed && this.getNodeParameter('waitOptions.failOnError', i, false)) {
 				throw new NodeOperationError(
 					this.getNode(),
 					`Job ${jobId()} ended as ${String(job.status)}${job.error_message ? `: ${String(job.error_message)}` : ''}`,
@@ -1023,7 +1023,7 @@ async function runSync(this: IExecuteFunctions, operation: string, i: number): P
 				...options,
 				prefix: String(this.getNodeParameter('prefix', i, '', { extractValue: true }) ?? ''),
 			}),
-			processing_type: this.getNodeParameter('processingType', i),
+			processing_type: options.processingType ?? 'auto',
 		};
 		if (storage.path === 'azure') {
 			Object.assign(body, {
@@ -1127,7 +1127,7 @@ async function runParse(this: IExecuteFunctions, operation: string, i: number): 
 		input,
 		include_tags_summary: options.includeTagsSummary,
 		...(parseType === 'documents'
-			? { processing_type: this.getNodeParameter('processingType', i) }
+			? { processing_type: options.processingType ?? 'basic' }
 			: {
 					include_images: options.includeImages,
 					include_verified_facts: options.includeVerifiedFacts,
@@ -1142,11 +1142,11 @@ async function runParse(this: IExecuteFunctions, operation: string, i: number): 
 		{},
 		i,
 	)) as IDataObject;
-	if (!this.getNodeParameter('waitForCompletion', i, true)) return job;
+	if (!this.getNodeParameter('options.waitForCompletion', i, true)) return job;
 	const finished = await waitForParseJob.call(
 		this,
 		String(job.job_id),
-		this.getNodeParameter('waitTimeout', i, 600) as number,
+		this.getNodeParameter('options.waitTimeout', i, 600) as number,
 		i,
 	);
 	if (finished.status === 'failed' || finished.status === 'cancelled') {
@@ -1170,7 +1170,7 @@ async function runParse(this: IExecuteFunctions, operation: string, i: number): 
 		})) as IDataObject;
 		if (Array.isArray(stored?.chunks)) finished.chunks = stored.chunks;
 	}
-	if (this.getNodeParameter('output', i, 'single') === 'split' && Array.isArray(finished.chunks)) {
+	if (this.getNodeParameter('options.output', i, 'single') === 'split' && Array.isArray(finished.chunks)) {
 		return (finished.chunks as IDataObject[]).map((chunk) => ({
 			job_id: finished.job_id,
 			...chunk,
