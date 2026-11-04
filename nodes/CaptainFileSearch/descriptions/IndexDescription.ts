@@ -129,7 +129,7 @@ export const SOURCES: SourceConfig[] = [
 	{
 		value: 'sharepoint',
 		name: 'SharePoint',
-		credential: 'captainMicrosoft365Api',
+		credential: 'captainMicrosoft365OAuth2Api',
 		path: 'sharepoint',
 		kind: 'drive',
 		scopes: driveScopes('Whole Site'),
@@ -139,7 +139,7 @@ export const SOURCES: SourceConfig[] = [
 	{
 		value: 'onedrive',
 		name: 'OneDrive',
-		credential: 'captainMicrosoft365Api',
+		credential: 'captainMicrosoft365OAuth2Api',
 		path: 'onedrive',
 		kind: 'drive',
 		scopes: driveScopes('Whole Drive'),

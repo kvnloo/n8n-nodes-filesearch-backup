@@ -167,7 +167,7 @@ export class CaptainFileSearch implements INodeType {
 				displayOptions: { show: { operation: ['backblaze', 'sync_backblaze'] } },
 			},
 			{
-				name: 'captainMicrosoft365Api',
+				name: 'captainMicrosoft365OAuth2Api',
 				required: true,
 				displayOptions: { show: { operation: ['sharepoint', 'onedrive'] } },
 			},

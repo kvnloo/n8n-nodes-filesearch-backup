@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4
+
+- The Microsoft 365 credential now extends n8n's built-in OAuth2 credential with the client-credentials grant, as n8n's verification review requires. n8n requests, caches and refreshes the Microsoft Graph token. Its name is now Captain File Search: Microsoft 365 OAuth2 API (`captainMicrosoft365OAuth2Api`), so a credential saved with an earlier version needs to be created again.
+
 ## 0.1.3
 
 - Move optional settings with defaults into each operation's Options collection, as n8n's verification review requires: Processing, Wait for Completion and Timeout (Seconds) on Index and Parse, Return Chunks As and Wait for Result on Parse, Processing on Create Sync, Copy Graph and Chunk Metadata on Copy Collection, and Timeout (Seconds) and Fail on Job Error on Wait for Job to Finish. Defaults are unchanged.

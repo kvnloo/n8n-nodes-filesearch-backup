@@ -25,10 +25,10 @@ Indexing from your own storage also needs a credential for that storage. The nod
 | Cloudflare R2 | Captain File Search: Cloudflare R2 | Account ID, access key, jurisdiction |
 | Supabase Storage | Captain File Search: Supabase Storage | S3 endpoint URL, region, access key |
 | Backblaze B2 | Captain File Search: Backblaze B2 | Region and application key. The endpoint follows from the region. |
-| SharePoint, OneDrive | Captain File Search: Microsoft 365 | Entra ID tenant ID, client ID and client secret |
+| SharePoint, OneDrive | Captain File Search: Microsoft 365 OAuth2 | Entra ID tenant ID, client ID and client secret |
 | Dropbox | Captain File Search: Dropbox | An access token with `files.metadata.read` and `files.content.read` |
 
-The Microsoft 365 and Dropbox credentials are checked against Microsoft and Dropbox when you save them. The storage credentials are checked for format only. File Search confirms bucket access when a job starts.
+The Dropbox credential is checked against Dropbox when you save it. For Microsoft 365, n8n requests an app-only token from Microsoft the first time the credential is used and refreshes it after that. The storage credentials are checked for format only. File Search confirms bucket access when a job starts.
 
 The same credentials fill the node's dropdowns: buckets and containers, folders, files and manifests, Google Drive folders and files (set the Drive user in the credential), SharePoint sites, libraries, folders and files, OneDrive users, and Dropbox folders and files. Listing happens in n8n, straight from your storage. Every dropdown also has a mode where you type or paste the name, path, ID or link, for credentials that can read a location but not list it. Listing OneDrive users needs the `User.Read.All` application permission.
 

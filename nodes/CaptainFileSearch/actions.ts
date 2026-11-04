@@ -158,7 +158,7 @@ async function storageAuth(
 				access_key_id: c.accessKeyId,
 				secret_access_key: c.secretAccessKey,
 			};
-		case 'captainMicrosoft365Api':
+		case 'captainMicrosoft365OAuth2Api':
 			return { tenant_id: c.tenantId, client_id: c.clientId, client_secret: c.clientSecret };
 		case 'captainDropboxApi':
 			return { dropbox_access_token: c.accessToken };

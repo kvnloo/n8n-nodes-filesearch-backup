@@ -658,3 +658,22 @@ test('optional settings sit in Options collections and the nodes have no notice 
 	expectIn('collection', 'copy', 'copyOptions', { includeGraph: true });
 	expectIn('job', 'wait', 'waitOptions', { waitTimeout: 3600, failOnError: false });
 });
+
+test('the Microsoft 365 credential extends oAuth2Api with the client-credentials grant', () => {
+	const { CaptainMicrosoft365OAuth2Api } = require('../dist/credentials/CaptainMicrosoft365OAuth2Api.credentials');
+	const cred = new CaptainMicrosoft365OAuth2Api();
+	assert.deepEqual(cred.extends, ['oAuth2Api']);
+	const value = (name) => cred.properties.find((p) => p.name === name)?.default;
+	assert.equal(value('grantType'), 'clientCredentials');
+	assert.equal(value('accessTokenUrl'), '=https://login.microsoftonline.com/{{$self["tenantId"]}}/oauth2/v2.0/token');
+	assert.equal(value('scope'), 'https://graph.microsoft.com/.default');
+	assert.ok(cred.properties.some((p) => p.name === 'tenantId' && p.required));
+	// n8n owns the token: no hand-rolled exchange, header or stored token.
+	assert.equal(cred.preAuthentication, undefined);
+	assert.equal(cred.authenticate, undefined);
+	assert.ok(!cred.properties.some((p) => p.name === 'accessToken'));
+	const pkg = require('../package.json');
+	assert.ok(pkg.n8n.credentials.includes('dist/credentials/CaptainMicrosoft365OAuth2Api.credentials.js'));
+	const { CaptainFileSearch } = require('../dist/nodes/CaptainFileSearch/CaptainFileSearch.node');
+	assert.ok(new CaptainFileSearch().description.credentials.some((c) => c.name === 'captainMicrosoft365OAuth2Api'));
+});

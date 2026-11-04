@@ -23,8 +23,8 @@ const CREDENTIAL_FOR: Record<string, string> = {
 	supabase: 'captainSupabaseStorageApi',
 	backblaze: 'captainBackblazeB2Api',
 	gdrive: 'captainGoogleServiceAccountApi',
-	sharepoint: 'captainMicrosoft365Api',
-	onedrive: 'captainMicrosoft365Api',
+	sharepoint: 'captainMicrosoft365OAuth2Api',
+	onedrive: 'captainMicrosoft365OAuth2Api',
 	dropbox: 'captainDropboxApi',
 };
 
@@ -55,8 +55,8 @@ const CHECK: Record<string, { reach: string; keys: string }> = {
 	gcs: { reach: 'your network connection', keys: 'the Service Account JSON' },
 	gdrive: { reach: 'your network connection', keys: 'the Service Account JSON and Drive user' },
 	azure: { reach: 'the Account Name', keys: 'the Account Key' },
-	sharepoint: { reach: 'the Tenant ID', keys: 'the Tenant ID, Client ID and Client Secret' },
-	onedrive: { reach: 'the Tenant ID', keys: 'the Tenant ID, Client ID and Client Secret' },
+	sharepoint: { reach: 'the Tenant ID', keys: 'the Client ID and Client Secret' },
+	onedrive: { reach: 'the Tenant ID', keys: 'the Client ID and Client Secret' },
 	dropbox: { reach: 'your network connection', keys: 'the access token' },
 };
 

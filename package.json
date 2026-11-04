@@ -1,6 +1,6 @@
 {
 	"name": "@captain-sdk/n8n-nodes-filesearch",
-	"version": "0.1.3",
+	"version": "0.1.4",
 	"description": "n8n nodes for the Captain File Search API: index files from any storage, search collections, and react to indexing jobs.",
 	"license": "MIT",
 	"publishConfig": {
@@ -48,7 +48,7 @@
 			"dist/credentials/CaptainDropboxApi.credentials.js",
 			"dist/credentials/CaptainFileSearchApi.credentials.js",
 			"dist/credentials/CaptainGoogleServiceAccountApi.credentials.js",
-			"dist/credentials/CaptainMicrosoft365Api.credentials.js",
+			"dist/credentials/CaptainMicrosoft365OAuth2Api.credentials.js",
 			"dist/credentials/CaptainSupabaseStorageApi.credentials.js"
 		],
 		"nodes": [
